@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Magic: The Gathering – Card Binder</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sometype+Mono&display=swap" rel="stylesheet">
+<link href="Styles.css" rel="stylesheet">
+</head>
+<body>
+
+<header class="bar">
+  <nav aria-label="Main">
+    <a href="#/" id="nav-search">Search</a>
+    <a href="#/decks" id="nav-decks">My Decks</a>
+  </nav>
+  <div class="acct">
+    <span id="who"></span>
+    <button type="button" class="linkbtn" id="auth-btn">Log in</button>
+  </div>
+</header>
+
+<!-- ===== Search ===== -->
+<div class="page" id="view-search">
+  <section class="top">
+    <img class="logo" src="assets/logo.png" alt="Magic: The Gathering">
+
+    <form class="controls" id="form">
+      <label class="field search">
+        <input type="search" id="q" placeholder="Search for Card... eg “Sol ring”" aria-label="Search for card">
+        <button type="submit" aria-label="Search">
+          <svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="9" cy="9" r="6.5"/><path d="M14 14l6 6"/></svg>
+        </button>
+      </label>
+
+      <div class="selects">
+        <select id="set" aria-label="Sets"><option value="">All sets</option></select>
+        <select id="type" aria-label="Type"><option value="">Type</option><option>Creature</option><option>Instant</option><option>Sorcery</option><option>Artifact</option><option>Enchantment</option><option>Land</option><option>Planeswalker</option></select>
+        <select id="rarity" aria-label="Rarity"><option value="">Rarity</option><option>common</option><option>uncommon</option><option>rare</option><option>mythic</option></select>
+      </div>
+
+      <div class="colours" role="group" aria-label="Colour">
+        <span>Colour</span>
+        <button type="button" data-c="w" aria-pressed="false" aria-label="White"><img src="assets/mana-w.png" alt=""></button>
+        <button type="button" data-c="u" aria-pressed="false" aria-label="Blue"><img src="assets/mana-u.png" alt=""></button>
+        <button type="button" data-c="b" aria-pressed="false" aria-label="Black"><img src="assets/mana-b.png" alt=""></button>
+        <button type="button" data-c="r" aria-pressed="false" aria-label="Red"><img src="assets/mana-r.png" alt=""></button>
+        <button type="button" data-c="g" aria-pressed="false" aria-label="Green"><img src="assets/mana-g.png" alt=""></button>
+        <button type="button" data-c="c" aria-pressed="false" aria-label="Colourless"><img src="assets/mana-c.png" alt=""></button>
+      </div>
+    </form>
+  </section>
+
+  <section class="results">
+    <hr>
+    <p class="summary" id="summary">“Search Result”<span>Set Result</span><i></i><span>Type Result</span><i></i><span>Rarity Result</span><i></i><span>Colour Result</span><i></i></p>
+    <hr>
+  </section>
+
+  <div class="active" id="active" hidden></div>
+  <p class="status" id="status" aria-live="polite"></p>
+  <div class="grid" id="grid"></div>
+  <button class="more" id="more" type="button" hidden>Load more</button>
+</div>
+
+<!-- ===== My Decks ===== -->
+<div class="page" id="view-decks" hidden>
+  <div class="pagehead">
+    <h1>My Decks</h1>
+    <button type="button" class="btn" id="new-deck">New Commander deck</button>
+  </div>
+  <p class="msg" id="decks-status" aria-live="polite"></p>
+  <div class="decks" id="deck-list"></div>
+</div>
+
+<!-- ===== One deck ===== -->
+<div class="page" id="view-deck" hidden>
+  <a class="back" href="#/decks">← All decks</a>
+  <div class="dhead" id="deck-head"></div>
+  <div id="deck-body"></div>
+</div>
+
+<!-- Card pop-up (search results and deck cards) -->
+<dialog id="dlg">
+  <img id="big" alt="">
+  <div class="adder" id="adder"></div>
+  <p class="msg" id="add-msg" role="status"></p>
+  <button type="button" class="close" id="close">Close</button>
+</dialog>
+
+<!-- Log in / sign up -->
+<dialog id="auth-dlg" class="box">
+  <form id="auth-form">
+    <h2 id="auth-title">Log in</h2>
+    <div class="row">
+      <button type="button" class="btn ghost" id="tab-login" aria-pressed="true">Log in</button>
+      <button type="button" class="btn ghost" id="tab-signup" aria-pressed="false">Sign up</button>
+    </div>
+    <input id="a-user" placeholder="Username" autocomplete="username" aria-label="Username" hidden>
+    <input id="a-email" type="email" placeholder="Email" autocomplete="email" aria-label="Email" required>
+    <input id="a-pass" type="password" placeholder="Password (8+ characters)" autocomplete="current-password" aria-label="Password" required>
+    <p class="msg err" id="a-err" role="alert"></p>
+    <div class="row">
+      <button type="submit" class="btn" id="a-go">Log in</button>
+      <button type="button" class="btn ghost" id="a-cancel">Cancel</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- New deck -->
+<dialog id="new-dlg" class="box">
+  <form id="new-form">
+    <h2>New Commander deck</h2>
+    <input id="n-name" placeholder="Deck name" maxlength="80" aria-label="Deck name" required>
+    <div class="row">
+      <input id="n-q" type="search" placeholder="Search for a commander" aria-label="Search for a commander">
+      <button type="button" class="btn ghost" id="n-search">Search</button>
+    </div>
+    <p class="msg" id="n-msg" role="status"></p>
+    <div class="picks" id="n-results"></div>
+    <div class="row">
+      <button type="submit" class="btn" id="n-go" disabled>Create deck</button>
+      <button type="button" class="btn ghost" id="n-cancel">Cancel</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="script.js" defer></script>
+</body>
+</html>
